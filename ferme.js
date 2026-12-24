@@ -89,7 +89,7 @@ function boucle(el,fn){let id=0,d=0;const go=t=>{id=requestAnimationFrame(go);co
 
 /* ---------- la journée ---------- */
 const JOUR=[
- {n:'accueil',f:[.6,.46],fp:[.66,.5],h:420,eau:[.128,.526,.3366,.507,.715,.566,.429,.646],so:[-.15,.35,.35,0]},
+ {n:'accueil',f:[.6,.36],fp:[.66,.5],h:420,eau:[.128,.526,.3366,.507,.715,.566,.429,.646],so:[-.15,.35,.35,0]},
  {n:'aube',f:[.42,.62],fp:[.36,.62],h:465,k:.75,so:[.315,.765,.75,0]},
  {n:'jardin',f:[.5,.52],fp:[.43,.5],h:600,so:[.5,-.3,.3,0]},
  {n:'table',f:[.55,.6],fp:[.72,.55],h:780,k:.8,so:[.1,-.2,.25,0]},
@@ -191,7 +191,7 @@ $('#resa').onsubmit=e=>{e.preventDefault();if(!deb||!fin){const x=$('#erreur');x
 
 /* ---------- l'heure et le temps qu'il fait à la ferme ---------- */
 let meteo=null;const direct=()=>{const o={hour:'numeric',minute:'2-digit',timeZone:'Africa/Casablanca',hour12:false},h=new Date().toLocaleTimeString('fr-FR',o).replace(':',L==='fr'?' h ':':');
-  $('#direct').textContent=T(`Il est ${h} à la ferme`,`It is ${h} at the farm`)+(meteo?T(` et il fait ${meteo.t}°. Coucher du soleil à ${meteo.c.replace(':',' h ')}.`,` and ${meteo.t}°C. Sunset at ${meteo.c}.`):T('. Skhirat, entre Rabat et Casablanca.','. Skhirat, between Rabat and Casablanca.'));};
+  $('#direct').textContent=T(`Il est ${h} à la ferme`,`It is ${h} at the farm`)+(meteo?(new Date().toLocaleTimeString('fr-FR',o).padStart(5,'0')<meteo.c?T(` et il fait ${meteo.t}°. Le soleil se couche à ${meteo.c.replace(':',' h ')}.`,` and ${meteo.t}°C. The sun sets at ${meteo.c}.`):T(` et il fait ${meteo.t}°. Le soleil s'est couché à ${meteo.c.replace(':',' h ')}.`,` and ${meteo.t}°C. The sun set at ${meteo.c}.`)):T('. Skhirat, entre Rabat et Casablanca.','. Skhirat, between Rabat and Casablanca.'));};
 fetch('https://api.open-meteo.com/v1/forecast?latitude=33.79&longitude=-7.02&current=temperature_2m&daily=sunset&timezone=Africa%2FCasablanca&forecast_days=1').then(r=>r.json()).then(j=>{meteo={t:Math.round(j.current.temperature_2m),c:j.daily.sunset[0].slice(11)};direct();}).catch(()=>{});
 setInterval(direct,20000);
 

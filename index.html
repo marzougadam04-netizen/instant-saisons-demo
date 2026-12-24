@@ -60,7 +60,8 @@ header.nuit .btn{background:#fff;color:var(--bleu)}
 .mots{position:absolute;z-index:2;inset:0;pointer-events:none}
 .mots>*{position:absolute;will-change:opacity,transform}
 .accueil{inset:0}
-.accueil h1{position:absolute;left:var(--pad);top:clamp(96px,14.5vh,190px);font-size:min(6.1vw,14vh);color:var(--bleu);white-space:nowrap}
+.accueil h1{position:absolute;left:var(--pad);top:clamp(96px,14.5vh,190px);font-size:min(5.1vw,13vh);color:var(--bleu);white-space:nowrap}
+html[lang=en] .accueil h1{font-size:min(4.7vw,13vh)}
 .pied{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(clamp(24px,5.4vh,60px) + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:30px;color:#fff}
 .accueil p{font-size:clamp(21px,1.9vw,32px);line-height:1.3;max-width:19em;text-wrap:balance}
 .accueil .acts{display:flex;gap:12px;flex:none;pointer-events:auto}
@@ -181,7 +182,7 @@ footer .nom{margin:0}footer a{color:#fff}
   header{padding-block:calc(10px + env(safe-area-inset-top)) 10px;gap:8px}
   .nom{font-size:21px;gap:9px}.nom span:first-child{width:46px;height:46px}.nom img{width:34px}
   header .btn{padding:0 18px}
-  .accueil h1{font-size:min(17vw,13vh);white-space:normal;top:clamp(84px,12vh,120px);line-height:.98}
+  .accueil h1,html[lang=en] .accueil h1{font-size:min(15.4vw,13vh);white-space:normal;top:clamp(84px,12vh,120px);line-height:.98}
   .pied{flex-direction:column;align-items:stretch;gap:18px}.accueil .acts .btn{flex:1 1 auto;padding:0 14px;white-space:nowrap}
   .bas{grid-template-columns:minmax(0,1fr) auto;gap:18px 16px}
   #heure{grid-column:1;min-width:0;font-size:clamp(84px,25vw,190px)}
@@ -200,7 +201,8 @@ footer .nom{margin:0}footer a{color:#fff}
 @media (max-width:620px){.mois{grid-template-columns:1fr}.mois>div:last-of-type{display:none}.grille button{height:44px}}
 @media (max-width:380px){.nom span:last-child{font-size:18px}header .btn{padding:0 14px;font-size:17px}.accueil .acts .btn{font-size:17px}}
 @media (max-height:520px) and (orientation:landscape){
-  .accueil h1{top:62px;font-size:44px}.pied{bottom:16px;flex-direction:row;align-items:flex-end}.accueil .acts .btn{flex:none;min-height:46px;padding:0 18px}
+  #barre{display:none!important}
+  .accueil h1,html[lang=en] .accueil h1{top:62px;font-size:38px;white-space:nowrap}.pied{bottom:16px;flex-direction:row;align-items:flex-end}.accueil .acts .btn{flex:none;min-height:46px;padding:0 18px}
   .bas{grid-template-columns:auto 1fr;bottom:16px}#heure{font-size:92px}#arc{display:none}.dits{grid-row:1;grid-column:2}.dits h2{font-size:26px}.dits p{font-size:18px;margin-top:4px}
   .piece{height:94vh;min-height:300px}.lits{flex-direction:row;align-items:flex-end}.lits h3{font-size:34px}.lits p{display:none}.onglets{width:auto}.onglets button{width:52px;flex:none}
 }
@@ -313,6 +315,6 @@ footer .nom{margin:0}footer a{color:#fff}
 
 <footer><a class="nom" href="#jour"><span><img src="marque.png" alt=""></span><span>Instant Saisons</span></a><span data-en="Farm stay in Skhirat, Morocco">Ferme d'hôtes à Skhirat, Maroc</span><span><span data-en="Website by">Site par</span> <a href="https://marzougadam.netlify.app">Adam Marzoug</a></span></footer>
 <div id="barre"><a class="btn" href="#reserver" data-en="Book a stay">Réserver un séjour</a></div>
-<script src="ferme.js"></script>
+<script src="ferme.js?3"></script>
 </body>
 </html>
