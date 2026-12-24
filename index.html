@@ -4,7 +4,7 @@
 <meta name="description" content="Une maison blanche, un jardin de palmiers, une piscine et des chevaux, entre Rabat et Casablanca. Réservez votre séjour sur WhatsApp.">
 <meta property="og:title" content="Instant Saisons, ferme d'hôtes à Skhirat"><meta property="og:description" content="Une maison blanche, un jardin de palmiers, une piscine et des chevaux, entre Rabat et Casablanca."><meta property="og:image" content="https://marzougadam04-netizen.github.io/instant-saisons-demo/partage.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#d9d5ce"><link rel="icon" href="marque.png">
-<link rel="preload" href="news.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="formes.bin" as="fetch" crossorigin>
+<link rel="preload" href="news.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:News;src:url(news.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Hanken;src:url(hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -31,6 +31,7 @@ h2{font-size:clamp(38px,5vw,88px)}p{max-width:34em;text-wrap:pretty}
 #menu{position:fixed;inset:0;z-index:19;background:#14182b;color:#f3efe6;display:flex;flex-direction:column;justify-content:center;padding:90px var(--b) 40px;gap:4px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .9s cubic-bezier(.76,0,.18,1),visibility 0s .9s}
 .menu #menu{clip-path:inset(0);visibility:visible;transition:clip-path .9s cubic-bezier(.76,0,.18,1)}
 #menu a{font:300 clamp(40px,min(8vw,11vh),104px)/1.14 News,serif;letter-spacing:-.03em;text-decoration:none;width:max-content;max-width:100%;transition:opacity .3s}#menu nav{display:flex;flex-direction:column}#menu nav:hover a:not(:hover){opacity:.35}#menu p{margin-top:28px;opacity:.7}#menu p a{font:inherit;letter-spacing:0}
+@media(min-width:821px) and (min-aspect-ratio:86/100){#haut:not(.loin) .nom{display:none}}
 /* accueil */
 #accueil{height:100svh;min-height:560px;position:relative}#accueil .pied{position:absolute;inset:auto var(--b) calc(26px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:clamp(24px,5vw,80px)}
 #accueil .pied p{max-width:19em;line-height:1.45}
@@ -110,5 +111,5 @@ footer{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between;pa
 </main>
 <footer><span data-en="Commune of Sebbah, Skhirat">Commune de Sebbah, Skhirat</span><span data-en="Some photos are there for atmosphere.">Certaines photos sont des photos d’ambiance.</span><span><span data-en="Website by">Site par</span> <a href="https://marzougadam.netlify.app">Adam Marzoug</a></span></footer>
 <div id="barre"><a class="btn" href="#reserver" data-en="Book a stay">Réserver un séjour</a></div>
-<script type="module" src="app.js?6"></script>
+<script type="module" src="app.js?8"></script>
 </body></html>
