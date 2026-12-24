@@ -1,320 +1,114 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Instant Saisons, ferme d'hôtes à Skhirat</title>
-<meta name="description" content="Ferme d'hôtes à Skhirat, entre Rabat et Casablanca. Piscine, jardin, chevaux, chambres et table de la ferme.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Instant Saisons, ferme d'hôtes à Skhirat">
-<meta property="og:description" content="Ici, le temps ralentit. Vivez une journée à la ferme.">
-<meta property="og:image" content="https://marzougadam04-netizen.github.io/instant-saisons-demo/partage.jpg">
-<link rel="icon" href="marque.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Gilda+Display&display=swap" rel="stylesheet">
+<meta name="description" content="Une maison blanche, un jardin de palmiers, une piscine et des chevaux, entre Rabat et Casablanca. Réservez votre séjour sur WhatsApp.">
+<meta property="og:title" content="Instant Saisons, ferme d'hôtes à Skhirat"><meta property="og:description" content="Une maison blanche, un jardin de palmiers, une piscine et des chevaux, entre Rabat et Casablanca."><meta property="og:image" content="https://marzougadam04-netizen.github.io/instant-saisons-demo/partage.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d9d5ce"><link rel="icon" href="marque.png">
+<link rel="preload" href="news.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="formes.bin" as="fetch" crossorigin>
 <style>
-:root{--bleu:#2b3ea6;--nuit:#0c1238;--encre:#171d42;--gris:#565d80;--vert:#6eb614;--soleil:#ffd578;--ciel:#eaf0fb;
-  --pad:clamp(20px,5vw,96px);--ease:cubic-bezier(.2,.7,.1,1);--t:"Gilda Display","Didot",serif}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 20px/1.5 "Alegreya Sans",system-ui,sans-serif;color:var(--encre);background:#fff;overflow-x:clip;font-variant-numeric:lining-nums}
-img,svg,canvas{display:block}img{max-width:100%}
-a{color:inherit}button,input{font:inherit;color:inherit}
-button{background:none;border:0;cursor:pointer;padding:0}
-h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.04;text-wrap:balance}
-h2{font-size:clamp(42px,6.4vw,112px)}
-:focus-visible{outline:3px solid var(--soleil);outline-offset:3px;border-radius:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;background:var(--bleu);color:#fff;font-weight:700;font-size:19px;text-decoration:none;border-radius:27px;transition:background .25s,transform .25s var(--ease)}
-.btn:hover{background:#1d2d86}.btn:active{transform:scale(.97)}
-.btn.clair{background:#fff;color:var(--bleu)}.btn.clair:hover{background:var(--soleil);color:var(--encre)}
+@font-face{font-family:News;src:url(news.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Hanken;src:url(hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--encre:#1b1814;--doux:#1b1814b8;--fil:#1b181433;--mur:#d6d2cb;--bleu:#2b3ea6;--b:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box;margin:0}html{background:var(--mur);-webkit-text-size-adjust:100%}html.lenis{height:auto}.lenis.lenis-stopped{overflow:clip}
+body{font:400 17px/1.6 Hanken,system-ui,sans-serif;color:var(--encre);position:relative;overflow-x:clip;transition:color .9s}
+.soir body{--encre:#f3efe6;--doux:#f3efe6c4;--fil:#f3efe640}
+#fond{position:absolute;inset:0;overflow:hidden;pointer-events:none}#mur{position:absolute;top:0;left:0;display:block;will-change:transform}
+#sonde{position:absolute;height:100lvh;width:0;visibility:hidden}main,footer{position:relative}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--bleu);outline-offset:4px;border-radius:3px}.soir :focus-visible{outline-color:#cdd6ff}
+h2,.geant,blockquote{font-family:News,Georgia,serif;font-weight:300;font-optical-sizing:auto;letter-spacing:-.028em;line-height:1.04;text-wrap:balance}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-
-/* ouverture */
-#voile{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-items:center;transition:opacity .9s .1s,visibility 0s 1s}
-#voile img{width:min(230px,52vw);animation:souffle 2.4s ease-in-out infinite}
-@keyframes souffle{50%{transform:scale(1.035)}}
+.geant{font-size:clamp(35px,5.5vw,104px);line-height:1.08}
+h2{font-size:clamp(38px,5vw,88px)}p{max-width:34em;text-wrap:pretty}
+/* voile */
+#voile{position:fixed;inset:0;z-index:30;background:var(--mur);display:flex;align-items:flex-end;justify-content:space-between;padding:var(--b);transition:opacity 1.1s .1s,visibility 0s 1.2s}#voile b{font:300 clamp(88px,19vw,300px)/.75 News,Georgia,serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .pret #voile{opacity:0;visibility:hidden}
+/* haut */
+.menu #haut{color:#f3efe6}#haut.cache:not(:focus-within){transform:translateY(-110%)}.menu #haut{transform:none!important}#haut{transition:color .6s,transform .6s cubic-bezier(.2,.8,.2,1);position:fixed;z-index:20;inset:0 0 auto;padding:calc(18px + env(safe-area-inset-top)) var(--b) 18px;display:flex;align-items:center;gap:28px;pointer-events:none}#haut>*{pointer-events:auto}
+#haut .nom{margin-right:auto;font:400 21px/1 News,serif;letter-spacing:-.02em;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}#haut.loin .nom{opacity:1;visibility:visible}
+#haut button,#haut .res{min-height:44px;font-size:16px;text-decoration:none;display:flex;align-items:center}
 
-/* en-tête */
-header{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(16px,2.4vw,38px);padding:calc(14px + env(safe-area-inset-top)) var(--pad) 14px;color:var(--bleu);transition:color .5s,background .5s,transform .5s var(--ease)}
-header.nuit{color:#fff}
-header.plein{background:rgba(255,255,255,.94);color:var(--bleu)}
-header.cache{transform:translateY(-105%)}
-.nom{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;font-family:var(--t);font-size:25px;line-height:1;white-space:nowrap}
-.nom span:first-child{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-.nom img{width:40px}
-header nav{display:flex;gap:clamp(16px,2.2vw,36px)}
-header nav a{text-decoration:none;font-weight:500;padding:10px 0}
-header nav a:hover{text-decoration:underline;text-underline-offset:6px}
-#langue{min-width:44px;min-height:44px;font-weight:700}
-header .btn{min-height:46px;padding:0 22px;font-size:18px}
-header.nuit .btn{background:#fff;color:var(--bleu)}
-
-/* la journée */
-#jour{position:relative;height:980vh;background:var(--nuit)}
-.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--ciel) 60% 50%/cover}
-.scene canvas{position:absolute;inset:0;width:100%;height:100%}
-.scene::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:150px;background:linear-gradient(rgba(8,12,40,.5),transparent);opacity:var(--ombre,0);pointer-events:none}
-.scene::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgba(8,12,40,.74));opacity:max(var(--ombre,0),.5);pointer-events:none}
-.mots{position:absolute;z-index:2;inset:0;pointer-events:none}
-.mots>*{position:absolute;will-change:opacity,transform}
-.accueil{inset:0}
-.accueil h1{position:absolute;left:var(--pad);top:clamp(96px,14.5vh,190px);font-size:min(5.1vw,13vh);color:var(--bleu);white-space:nowrap}
-html[lang=en] .accueil h1{font-size:min(4.7vw,13vh)}
-.pied{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(clamp(24px,5.4vh,60px) + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end;gap:30px;color:#fff}
-.accueil p{font-size:clamp(21px,1.9vw,32px);line-height:1.3;max-width:19em;text-wrap:balance}
-.accueil .acts{display:flex;gap:12px;flex:none;pointer-events:auto}
-.bas{left:var(--pad);right:var(--pad);bottom:calc(clamp(24px,5.4vh,60px) + env(safe-area-inset-bottom));color:#fff;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:clamp(20px,3.4vw,64px)}
-#heure{font-family:var(--t);font-size:clamp(84px,14.5vw,260px);line-height:.78;white-space:nowrap;min-width:3.25em}
-#heure small{font-size:.42em;margin:0 .1em}
-.dits{display:grid}
-.dits>div{grid-area:1/1;align-self:end;opacity:0;max-width:23em}
-.dits h2{font-size:clamp(28px,3.1vw,54px)}
-.dits p{margin-top:10px;font-size:clamp(19px,1.5vw,24px);line-height:1.38}
-#arc{width:clamp(150px,17vw,290px);overflow:visible}
-#arc path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5}
-#arc circle{fill:var(--soleil)}
-.pistes{right:calc(var(--pad) - 14px);top:50%;transform:translateY(-50%);display:grid;pointer-events:auto}
-.pistes button{width:44px;height:34px;display:grid;place-items:center}
-.pistes button::before{content:"";width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #fff;transition:transform .3s,background .3s}
-.pistes button[aria-current=true]::before{background:var(--soleil);box-shadow:none;transform:scale(1.5)}
-
-section{padding:clamp(76px,10vw,170px) var(--pad)}
-.frise{display:block;width:100%;height:46px;color:var(--bleu)}
-.intro{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,6vw,120px);align-items:end}
-.intro h2{color:var(--bleu)}
-.intro p{font-size:clamp(21px,1.6vw,26px);line-height:1.45;max-width:30em}
-.plus{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:20px;color:var(--gris);font-size:19px}
-
-/* maison */
-#maison{padding-inline:0;padding-bottom:0}
-#maison .intro{padding-inline:var(--pad)}
-.piece{position:relative;height:90vh;height:90svh;min-height:430px;max-height:1240px;margin-top:clamp(36px,5vw,80px);background:var(--ciel) 50%/cover;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
-.piece canvas{position:absolute;inset:0;width:100%;height:100%}
-.piece::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(8,12,40,.76));pointer-events:none}
-.lits{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(22px,4vh,48px);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
-.lits h3{font-size:clamp(40px,6vw,104px)}
-.lits p{margin-top:6px;font-size:21px}
-.onglets{display:flex;gap:8px}
-.onglets button{width:clamp(56px,6.2vw,104px);aspect-ratio:4/3;border-radius:6px;background:50%/cover;opacity:.72;transition:opacity .3s,box-shadow .3s}
-.onglets button:hover{opacity:1}.onglets [aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--soleil)}
-
-/* manège */
-#envies{background:var(--bleu);color:#fff;padding-inline:0;overflow:hidden}
-#envies .intro{padding-inline:var(--pad)}#envies h2{color:#fff}
-.manege{--w:clamp(210px,25vw,440px);height:calc(var(--w)*1.62);margin-top:clamp(30px,4vw,70px);perspective:1900px;perspective-origin:50% 34%;touch-action:pan-y;cursor:grab;position:relative;user-select:none;-webkit-user-select:none}
-.manege:active,.piece:active{cursor:grabbing}
-.roue{position:absolute;left:50%;top:0;width:0;height:100%;transform-style:preserve-3d}
-.roue figure{position:absolute;left:calc(var(--w)/-2);width:var(--w);margin:0;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.roue img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;pointer-events:none;-webkit-user-drag:none}
-.roue figcaption{font-family:var(--t);font-size:clamp(23px,1.9vw,33px);line-height:1.1;margin-top:14px}
-
-/* groupes */
-#groupes{display:grid;grid-template-columns:1.25fr 1fr;padding:0;background:var(--ciel)}
-#groupes img{width:100%;height:100%;object-fit:cover;min-height:380px}
-#groupes div{padding:clamp(48px,7vw,130px) var(--pad);align-self:center}
-#groupes h2{color:var(--bleu);font-size:clamp(40px,4.8vw,84px)}
-#groupes p{margin:22px 0 30px;max-width:28em;font-size:22px}
-
+#menu{position:fixed;inset:0;z-index:19;background:#14182b;color:#f3efe6;display:flex;flex-direction:column;justify-content:center;padding:90px var(--b) 40px;gap:4px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .9s cubic-bezier(.76,0,.18,1),visibility 0s .9s}
+.menu #menu{clip-path:inset(0);visibility:visible;transition:clip-path .9s cubic-bezier(.76,0,.18,1)}
+#menu a{font:300 clamp(40px,min(8vw,11vh),104px)/1.14 News,serif;letter-spacing:-.03em;text-decoration:none;width:max-content;max-width:100%;transition:opacity .3s}#menu nav{display:flex;flex-direction:column}#menu nav:hover a:not(:hover){opacity:.35}#menu p{margin-top:28px;opacity:.7}#menu p a{font:inherit;letter-spacing:0}
+/* accueil */
+#accueil{height:100svh;min-height:560px;position:relative}#accueil .pied{position:absolute;inset:auto var(--b) calc(26px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:clamp(24px,5vw,80px)}
+#accueil .pied p{max-width:19em;line-height:1.45}
+.pied .bas{min-height:44px;display:flex;align-items:center;text-decoration:none;gap:12px}.pied .bas::after{content:"";width:1px;height:44px;background:currentColor;transform-origin:top;animation:tombe 2.6s infinite cubic-bezier(.7,0,.2,1)}@keyframes tombe{0%{transform:scaleY(0)}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* blocs */
+.phrase{padding:24vh var(--b) 26vh;max-width:1500px}
+[data-photo] img{width:100%;height:100%;object-fit:cover;display:block;opacity:0}.sans3d [data-photo] img{opacity:1}.sans3d [data-arc] img{border-radius:50% 50% 0 0/38% 38% 0 0}.sans3d #fond{display:none}.sans3d #accueil{background:url(partage.jpg) 60% 50%/cover}
+.vue{margin:0 auto;width:min(82vw,calc(84vh*1.55));aspect-ratio:1.55}
+.chap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:0 var(--b);margin-top:32vh;align-items:center}
+.chap .im{grid-column:1/7;aspect-ratio:4/5;max-height:92vh;width:100%}.chap .tx{grid-column:8/13}.chap.inv .im{grid-column:7/13;order:2}.chap.inv .tx{grid-column:1/6}
+.chap.large .im{grid-column:1/9;aspect-ratio:3/2;max-height:none}.chap.large .tx{grid-column:9/13;padding-left:2vw}
+.tx p{margin-top:24px;font-size:18px;color:var(--doux);max-width:25em}
+.tx .plus{margin-top:18px}
+/* chambres */
+#chambres{margin-top:34vh;padding:0 var(--b);display:grid;grid-template-columns:repeat(12,1fr);gap:9vh 24px}#chambres .tete{grid-column:1/13;display:flex;justify-content:space-between;align-items:end;gap:40px}#chambres .tete p{color:var(--doux);max-width:26em}
+#chambres figure:nth-of-type(1){grid-column:1/6;aspect-ratio:4/5}#chambres figure:nth-of-type(2){grid-column:7/13;aspect-ratio:4/3;margin-top:20vh}#chambres figure:nth-of-type(3){grid-column:1/13;aspect-ratio:2/1;margin:9vh 0}#chambres figure:nth-of-type(4){grid-column:2/6;aspect-ratio:4/5}#chambres figure:nth-of-type(5){grid-column:7/13;aspect-ratio:4/3;align-self:center}
 /* avis */
-#avis{display:grid;grid-template-columns:auto 1fr;gap:clamp(34px,8vw,150px);align-items:start}
-.note{color:var(--bleu)}
-.note b{display:block;font:400 clamp(130px,19vw,340px)/.76 var(--t)}
-.note span{display:block;margin-top:clamp(20px,2.4vw,40px);font-size:21px;color:var(--gris)}
-.note i{color:#c98a00;font-style:normal;letter-spacing:3px}
-blockquote{margin:0 0 clamp(26px,3vw,48px)}
-blockquote p{font-family:var(--t);font-size:clamp(25px,2.5vw,42px);line-height:1.24}
-blockquote cite{display:block;margin-top:10px;font-style:normal;color:var(--gris);font-size:18px}
-
-/* réserver */
-#reserver{background:var(--ciel)}
-#reserver h2{color:var(--bleu)}
-.resa{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,70px);margin-top:clamp(28px,4vw,60px);align-items:start}
-.boite{background:#fff;border-radius:14px;padding:clamp(20px,2.8vw,44px)}
-.boite h3{font-size:28px;color:var(--bleu);margin-bottom:14px}
-.boite h3:not(:first-child){margin-top:34px}
-.mois{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,48px);position:relative}
-.mois h4{font:400 24px/44px var(--t);text-align:center;text-transform:capitalize}
-.fl{position:absolute;top:0;width:44px;height:44px;font-size:26px;color:var(--bleu);z-index:1;border-radius:50%}.fl:hover{background:var(--ciel)}.fl[disabled]{opacity:.25;cursor:default}
-#prec{left:0}#suiv{right:0}
-.grille{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
-.grille span{color:var(--gris);font-size:16px;padding:6px 0}
-.grille button{height:46px;font-weight:500;position:relative;z-index:0}
-.grille button:not([disabled]):hover::after{content:"";position:absolute;inset:2px;border-radius:23px;box-shadow:inset 0 0 0 2px var(--bleu);z-index:-1}
-.grille button[disabled]{color:#b3b8cf;cursor:default}
-.grille .dans{background:#dbe4fa}
-.grille .bord{color:#fff}.grille .bord::before{content:"";position:absolute;inset:0;border-radius:23px;background:var(--bleu);z-index:-1}
-.grille .debut.suite{background:linear-gradient(90deg,transparent 50%,#dbe4fa 50%)}.grille .fin.suite{background:linear-gradient(90deg,#dbe4fa 50%,transparent 50%)}
-.compte{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
-.compte div{display:flex;align-items:center;gap:6px}
-.compte output{min-width:44px;text-align:center;font:400 28px/1 var(--t)}
-.compte button{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--bleu);color:var(--bleu);font-size:24px;line-height:1}
-.compte button:hover{background:var(--ciel)}
-.puces{display:flex;flex-wrap:wrap;gap:10px}
-.puces button{min-height:46px;padding:0 18px;border-radius:23px;background:var(--ciel);font-weight:500;transition:background .2s,color .2s}
-.puces [aria-pressed=true]{background:var(--bleu);color:#fff}
-.boite label{display:block;font-weight:500}
-.boite input{width:100%;height:54px;border:1.5px solid #c5cce4;border-radius:8px;padding:0 16px;margin-top:6px;background:#fff}
-.recap{position:sticky;top:96px;background:var(--bleu);color:#fff}
-.recap h3{color:#fff}
-.recap dl{display:grid;gap:12px;margin:0 0 24px}
-.recap dt{color:#c9d3fb;font-size:18px}.recap dd{margin:0;font-size:23px;line-height:1.25}
-.recap .btn{width:100%}
-.recap p{margin-top:14px;color:#dbe2ff;font-size:18px}
-#erreur{color:var(--soleil);font-weight:700}
-
+#avis{min-height:150vh;display:grid;place-items:center;text-align:center;padding:30vh var(--b)}#avis blockquote{font-size:clamp(31px,4.1vw,76px);line-height:1.12;max-width:15em;padding:7vh 0}#avis cite{display:block;font:400 17px/1.5 Hanken,sans-serif;letter-spacing:0;margin-top:30px;color:var(--doux)}
+/* réservation */
+#reserver{padding:12vh var(--b) 0;max-width:1500px;margin:0 auto}#reserver h2{margin-bottom:7vh}
+.resa{display:grid;grid-template-columns:1fr minmax(290px,380px);gap:clamp(36px,7vw,120px);align-items:start}
+.resa h3{font:400 25px/1.2 News,serif;letter-spacing:-.015em;margin:52px 0 16px}.resa h3:first-child{margin-top:0}
+.mois{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px)}.mois h4{text-align:center;font:400 19px/44px News,serif}.fl{position:absolute;top:0;width:44px;height:44px;font-size:26px;z-index:1}.fl:disabled{opacity:.25;cursor:default}#prec{left:0}#suiv{right:0}
+.grille{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-top:8px}.grille span{font-size:14px;color:var(--doux);padding-bottom:8px}.grille button{aspect-ratio:1;min-width:0;padding:0;width:100%;font-variant-numeric:tabular-nums;border-radius:50%;transition:background .25s}.grille button:disabled{opacity:.32;cursor:default}
+@media(hover:hover){.grille button:not(:disabled):not(.bord):hover{background:var(--fil)}}
+.grille .dans{background:color-mix(in srgb,var(--encre) 13%,transparent);border-radius:0}.grille .bord{background:var(--encre);color:var(--mur)}.soir .grille .bord{color:#22283f}
+.compte{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--fil);padding:10px 0;max-width:430px}.compte div{display:flex;align-items:center;gap:8px}.compte button{width:44px;height:44px;font-size:24px}.compte output{min-width:2ch;text-align:center;font:400 24px/1 News,serif}
+.puces{display:flex;flex-wrap:wrap;gap:10px}.puces button{min-height:46px;padding:0 20px;border:1px solid var(--fil);border-radius:99px;transition:background .3s,color .3s}.puces button[aria-pressed=true]{background:var(--encre);color:var(--mur)}.soir .puces button[aria-pressed=true]{color:#22283f}
+#prenom{width:100%;max-width:430px;background:none;border:0;border-bottom:1px solid var(--encre);color:inherit;font:400 24px/1.3 News,serif;padding:8px 0;border-radius:0}#prenom:focus{outline:0;border-bottom-width:2px}
+.recap{position:sticky;top:110px}.recap dl{border-top:1px solid var(--encre)}.recap dl div{border-bottom:1px solid var(--fil);padding:16px 0}.recap dt{font-size:15px;color:var(--doux)}.recap dd{margin:2px 0 0;font:400 22px/1.3 News,serif}
+.recap p{font-size:15px;color:var(--doux);margin-top:16px}#erreur{color:var(--encre)!important;font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;width:100%;margin-top:26px;padding:0 28px;background:var(--bleu);color:#fff;border-radius:99px;font-weight:500;font-size:17px;text-decoration:none;transition:background .3s}.btn:hover{background:#1f2f8b}
 /* venir */
-#venir{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(28px,5vw,90px);align-items:center}
-#venir h2{color:var(--bleu);font-size:clamp(40px,4.8vw,84px)}
-#venir p{margin:20px 0;font-size:22px;max-width:25em}
-.voies{display:flex;flex-wrap:wrap;gap:10px}
-.voies .btn:not(:first-child){background:var(--ciel);color:var(--bleu)}.voies .btn:not(:first-child):hover{background:#d5e0f8}
-.carte{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--ciel)}
-.carte iframe{width:100%;height:100%;border:0;display:block}
-footer{background:var(--nuit);color:#fff;padding:clamp(40px,5vw,80px) var(--pad) calc(clamp(40px,5vw,80px) + 60px);display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:center}
-footer .nom{margin:0}footer a{color:#fff}
+#venir{padding:30vh var(--b) 12vh;min-height:110vh;display:flex;flex-direction:column;justify-content:flex-end}#venir p{margin-top:24px;color:var(--doux);font-size:18px}#venir .geant{max-width:11em}
+.voies{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:34px;font:400 clamp(22px,2vw,30px)/1.3 News,serif}.voies a{min-height:44px;display:flex;align-items:center}
+footer{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between;padding:26px var(--b) calc(30px + env(safe-area-inset-bottom));font-size:15px;color:var(--doux)}
 #barre{display:none}
-
-@media (max-width:1000px){header nav{display:none}}
-@media (max-width:860px){
-  body{font-size:19px}
-  header{padding-block:calc(10px + env(safe-area-inset-top)) 10px;gap:8px}
-  .nom{font-size:21px;gap:9px}.nom span:first-child{width:46px;height:46px}.nom img{width:34px}
-  header .btn{padding:0 18px}
-  .accueil h1,html[lang=en] .accueil h1{font-size:min(15.4vw,13vh);white-space:normal;top:clamp(84px,12vh,120px);line-height:.98}
-  .pied{flex-direction:column;align-items:stretch;gap:18px}.accueil .acts .btn{flex:1 1 auto;padding:0 14px;white-space:nowrap}
-  .bas{grid-template-columns:minmax(0,1fr) auto;gap:18px 16px}
-  #heure{grid-column:1;min-width:0;font-size:clamp(84px,25vw,190px)}
-  #arc{width:clamp(84px,25vw,190px);margin-bottom:6px}
-  .dits{grid-row:2;grid-column:1/-1;min-width:0}.dits>div{align-self:start;max-width:none}.dits p{min-height:2.8em}.dits h2{font-size:clamp(31px,8.4vw,56px)}
-  .pistes{display:none}
-  .intro,#groupes,#avis,.resa,#venir{grid-template-columns:1fr}
-  .piece{height:80vh;height:80svh}
-  .lits{flex-direction:column;align-items:flex-start;gap:16px}
-  .onglets{width:100%}.onglets button{flex:1;width:auto;min-width:0}
-  .recap{position:static}
-  .manege{--w:min(62vw,340px);perspective:1000px}
-  #barre{display:flex;position:fixed;z-index:25;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));gap:10px;transform:translateY(160%);transition:transform .5s var(--ease)}
-  #barre.on{transform:none}#barre .btn{flex:1;box-shadow:0 8px 26px rgba(12,18,56,.32)}
+@media(max-width:820px),(max-aspect-ratio:86/100){
+ body{font-size:16.5px}#haut{gap:22px}#haut .res{display:none}
+ #accueil .pied{inset:calc(20px + env(safe-area-inset-top)) auto auto var(--b)}#accueil .pied p{max-width:12.5em;font-size:16px;line-height:1.35}.pied .bas{display:none}.phrase{padding:16vh var(--b) 18vh}
+ .vue{width:calc(100vw - 2*var(--b));aspect-ratio:4/5}
+ .chap,.chap.large,.chap.inv{display:block;margin-top:20vh}.chap .im,.chap.large .im{aspect-ratio:4/5;max-height:none}.chap.inv .im{margin-left:auto}.chap .im{width:88%}.chap .tx,.chap.large .tx{padding:70px 0 0}
+ #chambres{margin-top:22vh;row-gap:70px}#chambres .tete{display:block}#chambres .tete p{margin-top:20px}#chambres figure:nth-of-type(1){grid-column:1/11}#chambres figure:nth-of-type(2){grid-column:2/13;margin:0}#chambres figure:nth-of-type(3){grid-column:1/13;aspect-ratio:4/5;margin:0}#chambres figure:nth-of-type(4){grid-column:4/13}#chambres figure:nth-of-type(5){grid-column:1/12}
+ #avis{padding:24vh calc(var(--b) + 18px);min-height:120vh}
+ #avis blockquote{font-size:clamp(26px,5vw,46px)}.mois{grid-template-columns:1fr}#m1{display:none}
+ #venir{padding-top:52vh}footer{padding-bottom:110px;flex-direction:column}
+ #barre{display:block;position:fixed;z-index:18;inset:auto 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(130px);transition:transform .7s cubic-bezier(.2,.8,.2,1)}#barre.on{transform:none}#barre .btn{margin:0}.menu #barre{transform:translateY(130px)}
 }
-@media (max-width:620px){.mois{grid-template-columns:1fr}.mois>div:last-of-type{display:none}.grille button{height:44px}}
-@media (max-width:380px){.nom span:last-child{font-size:18px}header .btn{padding:0 14px;font-size:17px}.accueil .acts .btn{font-size:17px}}
-@media (max-height:520px) and (orientation:landscape){
-  #barre{display:none!important}
-  .accueil h1,html[lang=en] .accueil h1{top:62px;font-size:38px;white-space:nowrap}.pied{bottom:16px;flex-direction:row;align-items:flex-end}.accueil .acts .btn{flex:none;min-height:46px;padding:0 18px}
-  .bas{grid-template-columns:auto 1fr;bottom:16px}#heure{font-size:92px}#arc{display:none}.dits{grid-row:1;grid-column:2}.dits h2{font-size:26px}.dits p{font-size:18px;margin-top:4px}
-  .piece{height:94vh;min-height:300px}.lits{flex-direction:row;align-items:flex-end}.lits h3{font-size:34px}.lits p{display:none}.onglets{width:auto}.onglets button{width:52px;flex:none}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
+@media(max-width:1000px){.resa{grid-template-columns:1fr}.recap{position:static;max-width:560px}}
+@media(max-height:520px) and (orientation:landscape){#accueil{min-height:340px}.pied .bas,#haut .res{display:none}.chap .im{max-height:none}#menu{padding-top:60px}#menu nav{flex-flow:row wrap;gap:0 32px}#menu p{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style></head>
 <body>
-<div id="voile" aria-hidden="true"><img src="logo.png" alt=""></div>
-
-<header id="tete">
-  <a class="nom" href="#jour"><span><img src="marque.png" alt=""></span><span>Instant Saisons</span></a>
-  <nav><a href="#maison" data-en="The house">La maison</a><a href="#envies" data-en="Things to do">À faire</a><a href="#groupes" data-en="Groups">Groupes</a><a href="#venir" data-en="Getting here">Venir</a></nav>
-  <button id="langue" type="button" aria-label="English version">EN</button>
-  <a class="btn" href="#reserver" data-en="Book">Réserver</a>
-</header>
-
+<div id="sonde" aria-hidden="true"></div><div id="fond" aria-hidden="true"><canvas id="mur"></canvas></div>
+<div id="voile" aria-hidden="true"><span>Instant Saisons</span><b id="compte">0</b></div>
+<header id="haut"><a class="nom" href="#accueil">Instant Saisons</a><button id="langue" type="button">EN</button><a class="res" href="#reserver" data-en="Book">Réserver</a><button id="bmenu" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<div id="menu"><nav><a href="#jardin" data-en="The garden">Le jardin</a><a href="#eau" data-en="The pool">La piscine</a><a href="#chevaux" data-en="The horses">Les chevaux</a><a href="#chambres" data-en="The rooms">Les chambres</a><a href="#reserver" data-en="Book">Réserver</a><a href="#venir" data-en="Getting here">Venir</a></nav><p><a href="tel:+212661294546">06 61 29 45 46</a></p></div>
 <main>
-<div id="jour">
-  <div class="scene" id="scene">
-    <canvas id="film" aria-hidden="true"></canvas>
-    <div class="mots">
-      <div class="accueil" id="accueil">
-        <h1 data-en="Here, time slows down">Ici, le temps ralentit</h1>
-        <div class="pied"><p id="direct"></p>
-        <div class="acts"><a class="btn" href="#reserver" data-en="Book a stay">Réserver</a><button class="btn clair" type="button" id="vivre" data-en="Spend a day here">Vivre une journée</button></div></div>
-      </div>
-      <div class="bas" id="bas" style="opacity:0">
-        <div id="heure" aria-hidden="true">7<small>h</small>45</div>
-        <div class="dits" id="dits">
-          <div><h2 data-en="The light comes in">La lumière arrive</h2><p data-en="The bougainvillea wakes up. The house is still asleep.">Les bougainvilliers se réveillent. La maison dort encore.</p></div>
-          <div><h2 data-en="The garden is yours">Le jardin est à vous</h2><p data-en="A path of white roses and palm trees, and nobody else on it.">Une allée de rosiers blancs et de palmiers, et personne d'autre que vous.</p></div>
-          <div><h2 data-en="It all grows here">Tout vient d'ici</h2><p data-en="Vegetables from the garden, eggs from the farm, one long table in the shade.">Les légumes du potager, les œufs de la ferme, une grande table à l'ombre.</p></div>
-          <div><h2 data-en="Pool, full sun">Piscine, plein soleil</h2><p data-en="A lounger, a parasol, and nothing left to do.">Un transat, un parasol, et plus rien à faire.</p></div>
-          <div><h2 data-en="Over to the horses">Un tour chez les chevaux</h2><p data-en="They come to the fence. Hold out your hand.">Ils viennent à la barrière. Tendez la main.</p></div>
-          <div><h2 data-en="The sun goes down">Le soleil se pose</h2><p data-en="Everyone goes quiet for two minutes.">Tout le monde se tait deux minutes.</p></div>
-          <div><h2 data-en="We leave the lights on">La maison reste allumée</h2><p data-en="Lanterns on the terrace, and the quiet of the countryside.">Des lanternes sur la terrasse, et le silence de la campagne.</p></div>
-        </div>
-        <svg id="arc" viewBox="0 0 200 92" aria-hidden="true"><path d="M4 86A96 82 0 0 1 196 86"/><circle r="9" cx="4" cy="86"/></svg>
-      </div>
-      <div class="pistes" id="pistes" style="opacity:0"></div>
-    </div>
-  </div>
-</div>
-
-<section id="maison">
-  <div class="intro">
-    <h2 data-en="Come inside">Entrez, c'est chez vous</h2>
-    <div><p data-en="White walls, blue ironwork, carved wooden ceilings. Drag across the photo to look around each room.">Des murs blancs, des grilles bleues, des plafonds en bois sculpté. Glissez sur l'image pour regarder autour de vous.</p>
-    <ul class="plus"><li data-en="Air conditioning">Climatisation</li><li data-en="Free wifi">Wifi gratuit</li><li data-en="Equipped kitchen">Cuisine équipée</li><li data-en="Free parking">Parking gratuit</li></ul></div>
-  </div>
-  <div class="piece" id="piece"><canvas id="vue" aria-hidden="true"></canvas>
-    <div class="lits"><div aria-live="polite"><h3 id="pnom"></h3><p id="ptxt"></p></div><div class="onglets" id="onglets"></div></div>
-  </div>
-</section>
-
-<section id="envies">
-  <div class="intro"><h2 data-en="What shall we do today?">On fait quoi aujourd'hui ?</h2><p data-en="Everything, or nothing at all. Spin the wheel with your finger or mouse.">Tout, ou rien du tout. Faites tourner avec le doigt ou la souris.</p></div>
-  <div class="manege" id="manege"><div class="roue" id="roue"></div></div>
-</section>
-
-<section id="groupes">
-  <img src="yoga.webp" alt="Séance de yoga sur la pelouse de la ferme" loading="lazy" width="1500" height="1125">
-  <div><h2 data-en="The farm, all to your group">La ferme rien que pour votre groupe</h2>
-  <p data-en="Family weekend, birthday, yoga retreat, team day. Lawn, pool, barbecue and shade for everyone.">Week-end en famille, anniversaire, retraite de yoga, journée d'équipe. La pelouse, la piscine, le barbecue et de l'ombre pour tout le monde.</p>
-  <a class="btn" href="#reserver" id="groupe" data-en="Plan a group stay">Organiser un séjour de groupe</a></div>
-</section>
-
-<section id="avis">
-  <div class="note"><b data-en="4.9">4,9</b><span><i>★★★★★</i><br><span data-en="59 Google reviews" style="margin:0">59 avis Google</span></span></div>
-  <div>
-    <blockquote><p data-en="“The view, the nature, the quality of service, everything was breathtaking.”">« La vue, la nature, la qualité du service, tout était à couper le souffle. »</p><cite data-en="Google review">Avis Google, traduit de l'anglais</cite></blockquote>
-    <blockquote><p data-en="“A place to escape the city chaos.”">« Un endroit pour fuir le chaos de la ville. »</p><cite data-en="Google review">Avis Google, traduit de l'anglais</cite></blockquote>
-    <blockquote style="margin:0"><p data-en="“Rafiq the host looked after us well.”">« Rafiq, notre hôte, s'est très bien occupé de nous. »</p><cite data-en="Google review">Avis Google, traduit de l'anglais</cite></blockquote>
-  </div>
-</section>
-
-<svg class="frise" id="frise" aria-hidden="true"></svg>
-
-<section id="reserver">
-  <h2 data-en="When are you coming?">Vous venez quand ?</h2>
-  <form class="resa" id="resa" novalidate>
-    <div class="boite">
-      <h3 data-en="Your dates">Vos dates</h3>
-      <div class="mois"><button type="button" class="fl" id="prec" aria-label="Mois précédent">‹</button><button type="button" class="fl" id="suiv" aria-label="Mois suivant">›</button><div id="m0"></div><div id="m1"></div></div>
-      <h3 data-en="Who is coming?">Vous êtes combien ?</h3>
-      <div class="compte"><span data-en="Adults">Adultes</span><div><button type="button" data-c="ad" data-d="-1" aria-label="Moins d'adultes">−</button><output id="ad">2</output><button type="button" data-c="ad" data-d="1" aria-label="Plus d'adultes">+</button></div></div>
-      <div class="compte"><span data-en="Children">Enfants</span><div><button type="button" data-c="en" data-d="-1" aria-label="Moins d'enfants">−</button><output id="en">0</output><button type="button" data-c="en" data-d="1" aria-label="Plus d'enfants">+</button></div></div>
-      <h3 data-en="What would you like?">Vous avez envie de quoi ?</h3>
-      <div class="puces" id="puces"></div>
-      <h3 data-en="Your name">Votre prénom</h3>
-      <label class="vh" for="prenom">Prénom</label><input id="prenom" autocomplete="given-name" style="margin:0">
-    </div>
-    <div class="boite recap">
-      <h3 data-en="Your stay">Votre séjour</h3>
-      <dl><div><dt data-en="Dates">Dates</dt><dd id="rd"></dd></div><div><dt data-en="Guests">Voyageurs</dt><dd id="rv"></dd></div><div id="re0" hidden><dt data-en="Extras">Envies</dt><dd id="re"></dd></div></dl>
-      <button class="btn clair" type="submit" data-en="Send on WhatsApp">Envoyer sur WhatsApp</button>
-      <p id="erreur" role="alert" hidden></p>
-      <p data-en="Rafiq replies with the price and availability. You pay nothing here.">Rafiq vous répond avec le prix et les disponibilités. Vous ne payez rien ici.</p>
-    </div>
-  </form>
-</section>
-
-<section id="venir">
-  <div><h2 data-en="Between Rabat and Casablanca">Entre Rabat et Casablanca</h2>
-  <p data-en="Sebbah, near Skhirat, a few minutes from the beaches of Skhirat and Bouznika.">Commune de Sebbah, près de Skhirat, à quelques minutes des plages de Skhirat et de Bouznika.</p>
-  <div class="voies"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=33.7918145,-7.0198945" data-en="Get directions">Itinéraire</a><a class="btn" target="_blank" rel="noopener" href="https://waze.com/ul?ll=33.7918145,-7.0198945&navigate=yes">Waze</a><a class="btn" href="tel:+212661294546">06 61 29 45 46</a></div></div>
-  <div class="carte" id="carte"></div>
-</section>
+<section id="accueil" data-s="hero"><h1 class="vh">Instant Saisons</h1><div class="pied"><p data-en="A farm to stay on, near the sea in Skhirat">Une ferme pour séjourner, près de la mer à Skhirat</p><a class="bas" href="#debut" data-en="Come in">Entrer</a></div></section>
+<section class="phrase" id="debut"><p class="geant" data-s="texteHaut" style="max-width:15.5em" data-mots data-en="White walls, a garden of palm trees, horses at the fence. There is nothing to do here but be here.">Des murs blancs, un jardin de palmiers, des chevaux à la barrière. Ici, on n’a rien d’autre à faire que d’être là.</p></section>
+<figure class="vue" data-photo data-s="grand" data-src="accueil.webp" data-fx=".62" data-fy=".45"><img src="accueil-m.webp" alt="La maison blanche et sa piscine au soleil du soir" loading="lazy"></figure>
+<section class="chap inv" id="jardin"><figure class="im" data-photo data-arc data-s="jardin" data-src="palmeraie.webp" data-fx=".62"><img src="palmeraie-m.webp" alt="Palmiers et orangers dans la lumière" loading="lazy"></figure><div class="tx"><h2 data-en="The garden wakes before you do">Le jardin se lève avant vous</h2><p data-en="Bougainvillea, roses, orange trees. You walk barefoot between the palms, and coffee waits in the shade.">Bougainvilliers, rosiers, orangers. On marche pieds nus entre les palmiers, et le café attend à l’ombre.</p></div></section>
+<section class="chap large" id="table"><figure class="im" data-photo data-s="table" data-src="tablee.webp" data-fy=".4"><img src="tablee-m.webp" alt="Grande table dressée dans l’herbe, fleurs et citrons" loading="lazy"></figure><div class="tx"><h2 data-en="One long table">Une grande table</h2><p data-en="Vegetables from the garden, eggs from the farm. Lunch often runs into the evening.">Les légumes du potager, les œufs de la ferme. Le déjeuner finit souvent le soir.</p></div></section>
+<section class="chap inv" id="eau"><figure class="im" data-photo data-arc data-s="eau" data-src="midi.webp" data-fx=".45"><img src="midi-m.webp" alt="La piscine de la ferme en plein soleil" loading="lazy"></figure><div class="tx"><h2 data-en="Noon belongs to the water">Midi est à l’eau</h2><p data-en="The pool, a parasol, the lawn all around. You hear the birds, and that is all.">La piscine, un parasol, la pelouse tout autour. On entend les oiseaux, et c’est tout.</p></div></section>
+<section class="chap large" id="chevaux"><figure class="im" data-photo data-s="chevaux" data-src="robe.webp"><img src="robe-m.webp" alt="Un cheval bai broute dans la lumière dorée" loading="lazy"></figure><div class="tx"><h2 data-en="They come to you">Ils viennent à vous</h2><p data-en="Hold out your hand at the fence. Children remember it for a long time.">Tendez la main à la barrière. Les enfants s’en souviennent longtemps.</p><p class="plus" data-en="Archery, quad bikes and barbecue are here too.">Il y a aussi le tir à l’arc, le quad et le barbecue.</p></div></section>
+<section id="chambres"><div class="tete"><h2 data-en="Then the house goes quiet">Puis la maison se tait</h2><p data-en="Large bedrooms, carved ceilings, thick walls that keep the cool in.">De grandes chambres, des plafonds sculptés, des murs épais qui gardent la fraîcheur.</p></div>
+<figure data-photo data-arc data-src="lin.webp" data-fx=".42"><img src="lin-m.webp" alt="Draps de lin froissés" loading="lazy"></figure><figure data-photo data-s="chambre" data-src="salon.webp"><img src="salon-m.webp" alt="Le grand salon et son plafond sculpté" loading="lazy"></figure><figure data-photo data-s="soir" data-src="couchant.webp" data-fy=".45"><img src="couchant-m.webp" alt="Le soleil se couche derrière la piscine de la ferme" loading="lazy"></figure><figure data-photo data-arc data-src="the.webp" data-fx=".66"><img src="the-m.webp" alt="Théière et verres à thé marocains" loading="lazy"></figure><figure data-photo data-src="grande.webp"><img src="grande-m.webp" alt="Une chambre de la ferme, grand lit et rideaux rayés" loading="lazy"></figure></section>
+<section id="avis"><blockquote data-s="couronne"><span data-mots data-en="“The view, the nature, the quality of service, everything was breathtaking.”">« La vue, la nature, la qualité du service, tout était à couper le souffle. »</span><cite><span data-en="A guest on Google. Rated 4.9 out of 5 across 59 reviews.">Un voyageur sur Google. Note de 4,9 sur 5 pour 59 avis.</span></cite></blockquote></section>
+<section id="reserver"><h2 data-en="When are you coming?">Vous venez quand ?</h2>
+<form class="resa" id="resa" novalidate><div>
+<h3 data-en="Your dates">Vos dates</h3><div class="mois"><button type="button" class="fl" id="prec" aria-label="Mois précédent">‹</button><button type="button" class="fl" id="suiv" aria-label="Mois suivant">›</button><div id="m0"></div><div id="m1"></div></div>
+<h3 data-en="Who is coming?">Vous êtes combien ?</h3><div class="compte"><span data-en="Adults">Adultes</span><div><button type="button" data-c="ad" data-d="-1" aria-label="Moins d’adultes">−</button><output id="ad">2</output><button type="button" data-c="ad" data-d="1" aria-label="Plus d’adultes">+</button></div></div><div class="compte"><span data-en="Children">Enfants</span><div><button type="button" data-c="en" data-d="-1" aria-label="Moins d’enfants">−</button><output id="en">0</output><button type="button" data-c="en" data-d="1" aria-label="Plus d’enfants">+</button></div></div>
+<h3 data-en="What would you like?">Vous avez envie de quoi ?</h3><div class="puces" id="puces"></div>
+<h3 data-en="Your name">Votre prénom</h3><label class="vh" for="prenom">Prénom</label><input id="prenom" autocomplete="given-name"></div>
+<div class="recap"><h3 data-en="Your stay">Votre séjour</h3><dl><div><dt data-en="Dates">Dates</dt><dd id="rd"></dd></div><div><dt data-en="Guests">Voyageurs</dt><dd id="rv"></dd></div><div id="re0" hidden><dt data-en="Extras">Envies</dt><dd id="re"></dd></div></dl><button class="btn" type="submit" data-en="Send on WhatsApp">Envoyer sur WhatsApp</button><p id="erreur" role="alert" hidden></p><p data-en="Rafiq replies with the price and availability. You pay nothing here.">Rafiq vous répond avec le prix et les disponibilités. Vous ne payez rien ici.</p></div></form></section>
+<section id="venir" data-s="fin"><h2 class="geant" data-en="Between Rabat and Casablanca">Entre Rabat et Casablanca</h2><p id="direct"></p><div class="voies"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=33.7918145,-7.0198945">Google Maps</a><a target="_blank" rel="noopener" href="https://waze.com/ul?ll=33.7918145,-7.0198945&navigate=yes">Waze</a><a href="tel:+212661294546">06 61 29 45 46</a></div></section>
 </main>
-
-<footer><a class="nom" href="#jour"><span><img src="marque.png" alt=""></span><span>Instant Saisons</span></a><span data-en="Farm stay in Skhirat, Morocco">Ferme d'hôtes à Skhirat, Maroc</span><span><span data-en="Website by">Site par</span> <a href="https://marzougadam.netlify.app">Adam Marzoug</a></span></footer>
+<footer><span data-en="Commune of Sebbah, Skhirat">Commune de Sebbah, Skhirat</span><span data-en="Some photos are there for atmosphere.">Certaines photos sont des photos d’ambiance.</span><span><span data-en="Website by">Site par</span> <a href="https://marzougadam.netlify.app">Adam Marzoug</a></span></footer>
 <div id="barre"><a class="btn" href="#reserver" data-en="Book a stay">Réserver un séjour</a></div>
-<script src="ferme.js?3"></script>
-</body>
-</html>
+<script type="module" src="app.js?3"></script>
+</body></html>
